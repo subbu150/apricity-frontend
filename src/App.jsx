@@ -5,9 +5,10 @@ import Vault from './pages/Vault';
 import LoadingScreen from './components/LoadingScreen';
 import Snowfall from './components/Snowfall';
 import Login from './pages/Login';
+// import Login from './pages/Login';
 import Admin from './pages/Admin';
 import './App.css';
-import SmnewLogo from './assets/SmnewLogo.png';
+import SmnewLogo from './assets/smnewlogo.png';
 
 // Internal component to handle the redirection logic
 const RedirectHandler = () => {
