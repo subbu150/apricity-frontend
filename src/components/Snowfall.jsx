@@ -37,7 +37,7 @@ const Snowfall = () => {
           offset: Math.random() * Math.PI * 2,
           // Randomly decide if it's a flake or a soft ball
           isFlake: Math.random() > 0.8,
-          blur: (1 - depth) * 2 // Further flakes are slightly blurrier
+          blur: (1 - depth) * 2 // Further flakes are slightly blurrier///
         });
       }
     };
