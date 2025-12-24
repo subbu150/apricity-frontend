@@ -1,0 +1,388 @@
+/* --- 1. Global Reset & Variables --- */
+:root {
+  --primary-red: #c41e3a;
+  --deep-red: #1a0505;
+  --deep-burgundy: #0f0202;
+  --accent-gold: #c5a059;
+  --bright-gold: #f9e498;
+  --velvet-gradient: linear-gradient(135deg, #8b0000 0%, #c41e3a 50%, #8b0000 100%);
+  
+  /* Adding fluid spacing variables */
+  --container-padding: clamp(1rem, 5vw, 4rem);
+  --section-gap: clamp(2rem, 10vw, 5rem);
+}
+
+html, body, #root {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+body {
+  /* Using fixed attachment carefully - can be heavy on mobile, 
+     swapped background-size to cover with centered positioning */
+  background: linear-gradient(rgba(15, 2, 2, 0.8), rgba(15, 2, 2, 0.9)), 
+              url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&q=80&w=2000');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: var(--deep-burgundy);
+  color: white;
+  font-family: 'Inter', 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* --- 2. Premium Christmas Button (Responsive Width) --- */
+.btn.primary {
+  background: var(--velvet-gradient);
+  background-size: 200% auto;
+  color: var(--bright-gold);
+  border: 1px solid rgba(197, 160, 89, 0.4);
+  text-transform: uppercase;
+  letter-spacing: clamp(1px, 0.5vw, 3px);
+  font-weight: 600;
+  padding: clamp(12px, 3vw, 18px) clamp(25px, 5vw, 45px);
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 100%; /* Prevents button from overflowing on tiny screens */
+}
+
+.btn.primary:hover {
+  transform: translateY(-3px);
+  background-position: right center;
+  box-shadow: 0 12px 25px rgba(196, 30, 58, 0.4);
+}
+
+/* --- 3. Loading Screen (Perfect Centering) --- */
+.loader-wrapper {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #1a0505 0%, #0f0202 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.loading-logo {
+  width: auto;
+  height: clamp(60px, 20vw, 120px);
+  max-width: 80%;
+  object-fit: contain;
+}
+
+/* --- 4. Responsive Grid Logic --- */
+.app-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+  box-sizing: border-box;
+}
+
+/* Base grid for your Vault cards */
+.cards-responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: 2rem 0;
+}
+
+/* --- 5. Navigation Adjustments --- */
+nav {
+  width: 100%;
+  padding: 1.5rem var(--container-padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+nav img {
+  height: clamp(30px, 8vw, 50px);
+  width: auto;
+}
+
+/* --- 6. Media Queries for Specific Breakpoints --- */
+
+/* Mobile Phones (Portrait) */
+@media (max-width: 480px) {
+  .btn.primary {
+    width: 100%; /* Buttons become full-width on small phones */
+    padding: 15px 20px;
+  }
+  
+  .vault-main-title {
+    font-size: 2.2rem;
+  }
+}
+
+/* Tablets & Small Laptops */
+@media (max-width: 1024px) {
+  body {
+    background-attachment: scroll; /* Fixed backgrounds are buggy on many mobile browsers */
+  }
+  
+  .cards-responsive-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* Large Screens */
+@media (min-width: 1600px) {
+  .app-container {
+    max-width: 1600px;
+  }
+}
+
+/* Accessibility: Support reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* --- Global Reset --- */
+:root {
+  --primary-red: #c41e3a;
+  --accent-gold: #c5a059;
+  --bright-gold: #f9e498;
+  --nav-height: 75px; /* Single source of truth */
+}
+
+
+
+/* --- Fixed Navbar Architecture --- */
+.main-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-height);
+  z-index: 1000;
+  background: rgba(15, 2, 2, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.3);
+  display: flex;
+  align-items: center;
+}
+
+.nav-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+}
+
+.nav-logo img { height: 50px; transition: 0.3s; }
+
+/* --- Content Wrapper (Fixes the Gap) --- */
+.content-area {
+  padding-top: var(--nav-height); /* Precisely matches navbar */
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Kills Margin Collapse Gaps */
+.content-area > div, .content-area > main {
+  margin-top: 0 !important;
+}
+
+/* --- Nav Menu Links --- */
+.nav-menu { display: flex; gap: 20px; align-items: center; }
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-link:hover{ color: var(--bright-gold); }
+.nav-btn-login {
+  background: var(--primary-red);
+  padding: 8px 15px;
+  border-radius: 5px;
+}
+
+/* --- Button Global Style --- */
+.btn.primary {
+  background: linear-gradient(135deg, #8b0000, #c41e3a);
+  color: var(--bright-gold);
+  border: 1px solid var(--accent-gold);
+  padding: 15px 35px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s;
+}
+.btn.primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(196, 30, 58, 0.4); }
+
+@media (max-width: 768px) {
+  :root { --nav-height: 60px; }
+  .nav-link span { display: none; }
+}
+
+/* =========================================
+   PREMIUM VAULT LOADING SCREEN
+========================================= */
+
+.loader-wrapper {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #1a0505 0%, #0f0202 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+
+/* Logo container */
+.logo-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+/* Soft golden glow */
+.aura {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(
+    circle,
+    rgba(197, 160, 89, 0.35),
+    rgba(197, 160, 89, 0.05),
+    transparent
+  );
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: auraPulse 3s ease-in-out infinite;
+}
+
+/* Logo */
+.loading-logo {
+  width: 110px;
+  height: auto;
+  z-index: 2;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+/* Shimmer sweep */
+.shimmer-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(249, 228, 152, 0.4),
+    transparent 70%
+  );
+  animation: shimmer 2.2s infinite;
+  pointer-events: none;
+}
+
+/* Loading text */
+.loading-text-container {
+  text-align: center;
+}
+
+.loading-text {
+  font-family: "Cinzel", serif;
+  font-size: 0.85rem;
+  letter-spacing: 5px;
+  color: #f9e498;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+/* Progress bar */
+.progress-bar {
+  width: 220px;
+  height: 2px;
+  background: rgba(197, 160, 89, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #f9e498,
+    transparent
+  );
+  animation: progressMove 1.6s linear infinite;
+}
+
+/* Animations */
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes shimmer {
+  0% { transform: rotate(0deg); opacity: 0.2; }
+  50% { opacity: 0.6; }
+  100% { transform: rotate(360deg); opacity: 0.2; }
+}
+
+@keyframes progressMove {
+  0% { transform: translateX(-150%); }
+  100% { transform: translateX(250%); }
+}
+
+/* Mobile optimization */
+@media (max-width: 480px) {
+  .logo-container {
+    width: 140px;
+    height: 140px;
+  }
+
+  .loading-logo {
+    width: 90px;
+  }
+
+  .loading-text {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+  }
+
+  .progress-bar {
+    width: 180px;
+  }
+}

@@ -1,0 +1,219 @@
+:root {
+  --xmas-red: #d42426;
+  --xmas-green: #165b33;
+  --xmas-gold: #f8b229;
+  --snow: #ffffff;
+}
+
+.xmas-card-container {
+  width: 320px;
+  height: 480px;
+  perspective: 1200px;
+  margin: 20px auto;
+  position: relative;
+}
+
+.card-inner-structure {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  overflow: hidden;
+  border: 4px solid var(--xmas-red);
+}
+
+/* 🎁 GIFT BOX STYLING */
+.gift-lid-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: var(--xmas-red);
+  cursor: pointer;
+  transition: 0.6s ease-in-out;
+}
+
+.is-open .gift-lid-layer {
+  transform: translateY(-100%); /* Lid slides up */
+}
+
+.gift-box-design {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.ribbon-cross-v { position: absolute; left: 45%; width: 15%; height: 100%; background: var(--xmas-gold); }
+.ribbon-cross-h { position: absolute; top: 45%; width: 100%; height: 12%; background: var(--xmas-gold); }
+
+.gift-tag-paper {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-5deg);
+  background: white;
+  padding: 15px;
+  border: 2px dashed var(--xmas-red);
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+  min-width: 180px;
+  text-align: center;
+}
+
+.tag-to { font-weight: 900; font-size: 1.1rem; color: #333; margin: 0; }
+.tag-from { font-size: 0.8rem; color: #666; margin: 0; }
+.click-indicator { margin-top: 10px; font-size: 0.7rem; color: var(--xmas-red); font-weight: bold; animation: pulse 1s infinite; }
+
+/* 👤 REVEALED CONTENT */
+.santa-reveal-layer {
+  height: 100%;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-top { height: 55%; position: relative; overflow: hidden; }
+.main-santa-img { width: 100%; height: 100%; object-fit: cover; }
+.college-ribbon {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  background: var(--xmas-green);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 0 20px 20px 0;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.profile-bottom { padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-around; }
+.santa-name-text { font-size: 1.4rem; color: var(--xmas-red); margin: 0; }
+.santa-bio-text { font-size: 0.85rem; color: #555; font-style: italic; margin: 5px 0; }
+
+/* 🚀 FESTIVE ACTION BAR */
+.festive-action-bar {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.btn-festive {
+  border: none;
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-festive.view {
+  background: var(--xmas-green);
+  flex-grow: 1;
+  padding: 0 15px;
+  gap: 8px;
+}
+
+.btn-festive.insta { background: #E1306C; width: 45px; }
+.btn-festive.whatsapp { background: #25D366; width: 45px; }
+
+.btn-festive:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+.rewrap-link { background: none; border: none; color: #999; font-size: 0.7rem; text-decoration: underline; cursor: pointer; margin-top: 5px; }
+
+/* 🖼️ IMAGE PREVIEW MODAL */
+.image-preview-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+}
+
+.image-preview-content {
+  position: relative;
+  max-width: 500px;
+  width: 100%;
+  animation: zoomIn 0.3s ease-out;
+}
+
+.modal-frame {
+  background: white;
+  padding: 10px;
+  border-radius: 15px;
+  border: 5px solid var(--xmas-gold);
+}
+
+.full-santa-img { width: 100%; border-radius: 10px; max-height: 70vh; object-fit: contain; }
+
+.modal-caption { text-align: center; padding: 15px 0 5px; }
+.modal-caption h4 { margin: 0; color: var(--xmas-red); font-size: 1.5rem; }
+.modal-caption p { margin: 5px 0; color: var(--xmas-green); font-weight: bold; }
+
+.close-preview {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2.5rem;
+  cursor: pointer;
+}
+
+/* Animations */
+@keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+/* Admin */
+.admin-purge { position: absolute; top: 10px; left: 10px; z-index: 100; background: var(--xmas-red); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+/* 🎁 Festive Download Button */
+.btn-festive.download {
+  margin-top: 14px;
+  padding: 10px 20px;
+
+  background: linear-gradient(135deg, #c5a059, #f9e498);
+  color: #8b0000; /* Deep festive red */
+
+  border: none;
+  border-radius: 30px;
+
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  box-shadow: 0 6px 18px rgba(197, 160, 89, 0.35);
+}
+
+/* Hover Effect */
+.btn-festive.download:hover {
+  background: linear-gradient(135deg, #f9e498, #c5a059);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(197, 160, 89, 0.55);
+}
+
+/* Icon */
+.btn-festive.download i {
+  font-size: 0.8rem;
+  color: #8b0000;
+}
